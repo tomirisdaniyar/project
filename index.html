@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator Theme</title>
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+body {
+  margin: 0;
+  background: #7e90c3; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.theme-toggle {
+  width: 50px;
+  height: 24px;
+  background: #242e4b;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+}
+
+.theme-toggle span {
+  width: 18px;
+  height: 18px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  transition: 0.3s;
+}
+
+
+.calculator {
+  width: 360px;
+  background: #252d44;
+  padding: 20px;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.display {
+  background: #181f32;
+  color: white;
+  font-size: 48px;
+  text-align: right;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+button {
+  height: 60px;
+  border: none;
+  border-radius: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+.num, .op {
+  background: #eae3dc;
+  color: #444;
+}
+.del, .reset {
+  background: #647299;
+  color: white;
+}
+.equal {
+  grid-column: span 2;
+  background: #c31a07;
+  color: white;
+}
+
+.reset {
+  grid-column: span 2;
+}
+.calculator.light {
+  background: #8495e7;
+}
+.calculator.light .display {
+  background: white;
+  color: black;
+}
+.calculator.light .num,
+.calculator.light .op {
+  background: white;
+  color: #333;
+}
+.calculator.light .op{
+    background: white;
+  color: #333;
+}
+.calculator.light .del,
+.calculator.light .reset {
+  background: #a2b3e1;
+}
+.calculator.light .equal {
+  background: #c85448;
+}
+.calculator.light .theme-toggle span {
+  left: 28px;
+  background: orange;
+}
+</style>
+</head>
+<body>
+<div class="calculator" id="calc">
+  <div class="header">
+    <h3>calc</h3>
+    <div class="theme-toggle" id="themeBtn">
+      <span></span>
+    </div>
+  </div>
+  <div class="display" id="display">0</div>
+  <div class="buttons">
+    <button class="num">7</button>
+    <button class="num">8</button>
+    <button class="num">9</button>
+    <button class="del">DEL</button>
+
+    <button class="num">4</button>
+    <button class="num">5</button>
+    <button class="num">6</button>
+    <button class="op">+</button>
+
+    <button class="num">1</button>
+    <button class="num">2</button>
+    <button class="num">3</button>
+    <button class="op">-</button>
+
+    <button class="num">.</button>
+    <button class="num">0</button>
+    <button class="op">/</button>
+    <button class="op">*</button>
+
+    <button class="reset">RESET</button>
+    <button class="equal">=</button>
+  </div>
+</div>
+<script>
+const display = document.getElementById('display');
+const buttons = document.querySelectorAll('button');
+const themeBtn = document.getElementById('themeBtn');
+const calc = document.getElementById('calc');
+
+let current = '';
+let first = '';
+let operator = '';
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const value = btn.textContent;
+
+    if (value === 'RESET') {
+      current = '';
+      first = '';
+      operator = '';
+      display.textContent = '0';
+      return;
+    }
+
+    if (value === 'DEL') {
+      current = current.slice(0, -1);
+      display.textContent = current || '0';
+      return;
+    }
+
+    if (['+', '-', '*', '/'].includes(value)) {
+      first = current;
+      operator = value;
+      current = '';
+      return;
+    }
+
+    if (value === '=') {
+      if (!first || !operator || !current) return;
+      const result = eval(first + operator + current);
+      display.textContent = result;
+      first = '';
+      operator = '';
+      return;
+    }
+    current += value;
+    display.textContent = current;
+  });
+});
+
+themeBtn.addEventListener('click', () => {
+  calc.classList.toggle('light');
+});
+
+
+
+</script>
+
+</body>
+</html>
